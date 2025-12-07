@@ -3,7 +3,6 @@ import { ClerkProvider, SignIn, SignedOut, SignedIn, UserButton } from '@clerk/n
 import { Geist, Geist_Mono } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
-// IMPORT THE NEW COMPONENT
 import { AuthReloader } from "@/components/ui/auth-reloader";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -20,7 +19,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <html lang="en">
         <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
 
-          {/* ADD THIS HERE: It runs on the client to refresh page on login */}
           <AuthReloader />
 
           <header className="flex justify-between items-center p-4 border-b">

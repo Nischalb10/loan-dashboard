@@ -48,7 +48,6 @@ export function ChatSheet({ product }: { product: Product }) {
     fetchHistory();
   }, [product.id, user]);
 
-  // Auto-scroll logic
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -108,13 +107,11 @@ export function ChatSheet({ product }: { product: Product }) {
         </Button>
       </SheetTrigger>
       
-      {/* Ensure the SheetContent is a flex container with full height */}
       <SheetContent className="w-[90%] sm:w-[540px] flex flex-col h-full">
         <SheetHeader>
           <SheetTitle>Chat about {product.name}</SheetTitle>
         </SheetHeader>
         
-        {/* FIXED: Added explicit height calculation so scrolling works */}
         <ScrollArea className="flex-1 pr-4 mt-4 p-4 border rounded-md bg-slate-50 h-[calc(100vh-200px)]">
           {messages.length === 0 && (
             <p className="text-sm text-gray-500 text-center mt-10">
@@ -132,11 +129,9 @@ export function ChatSheet({ product }: { product: Product }) {
           ))}
           {isLoading && <div className="text-xs text-gray-400 mt-2">AI is generating...</div>}
           
-          {/* Invisible element to auto-scroll to */}
           <div ref={scrollRef} className="pb-4" />
         </ScrollArea>
 
-        {/* Input area stays fixed at the bottom */}
         <form onSubmit={onSubmit} className="mt-4 flex gap-2 pb-4">
           <Input 
             value={input} 

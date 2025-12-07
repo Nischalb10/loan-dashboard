@@ -3,20 +3,17 @@ import { ProductCard } from "@/components/ui/product-card";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
-export const revalidate = 0; // Disable cache for demo
+export const revalidate = 0;  
 
 export default async function Dashboard() {
-  // Mock User Data for Personalization
   const userProfile = { income: 60000, creditScore: 720 };
 
-  // Fetch logic for "Top 5" [cite: 9]
-  // In a real app, use a complex query. Here we filter by eligibility.
   const { data: products } = await supabase
     .from('products')
     .select('*')
-    .lte('min_credit_score', userProfile.creditScore) // User must qualify
+    .lte('min_credit_score', userProfile.creditScore) 
     .lte('min_income', userProfile.income)
-    .order('rate_apr', { ascending: true }) // Sort by best rate
+    .order('rate_apr', { ascending: true }) 
     .limit(5);
 
   return (
@@ -36,7 +33,7 @@ export default async function Dashboard() {
           <ProductCard 
             key={product.id} 
             product={product} 
-            isBestMatch={index === 0} // [cite: 10]
+            isBestMatch={index === 0} 
           />
         ))}
       </div>

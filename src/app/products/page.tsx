@@ -14,18 +14,15 @@ export default function AllProducts() {
   const [search, setSearch] = useState('');
   const [maxApr, setMaxApr] = useState(20);
   
-  // NEW FILTERS
-  const [income, setIncome] = useState(50000); // Default user income
-  const [creditScore, setCreditScore] = useState(700); // Default user score
+  const [income, setIncome] = useState(50000); 
+  const [creditScore, setCreditScore] = useState(700); 
 
   useEffect(() => {
     const fetchProducts = async () => {
       let query = supabase.from('products').select('*');
       
-      // 1. Text Search
       if (search) query = query.ilike('bank', `%${search}%`);
       
-      // 2. APR Filter
       query = query.lte('rate_apr', maxApr);
 
       // 3. Eligibility Filters
@@ -48,7 +45,6 @@ export default function AllProducts() {
       </div>
 
       <div className="flex flex-col md:flex-row gap-8">
-        {/* Sidebar Filters */}
         <aside className="w-full md:w-72 space-y-8 p-6 border rounded-lg h-fit bg-slate-50">
           
           <div className="space-y-2">
@@ -71,7 +67,6 @@ export default function AllProducts() {
             />
           </div>
 
-          {/* NEW: Income Filter */}
           <div className="space-y-4">
             <div className="flex justify-between">
               <Label>Your Monthly Income</Label>
@@ -86,7 +81,6 @@ export default function AllProducts() {
             </p>
           </div>
 
-          {/* NEW: Credit Score Filter */}
           <div className="space-y-4">
             <div className="flex justify-between">
               <Label>Your Credit Score</Label>
@@ -103,7 +97,6 @@ export default function AllProducts() {
 
         </aside>
 
-        {/* Product Grid */}
         <div className="flex-1">
           <p className="mb-4 text-gray-500">{products.length} products found matching your profile</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
