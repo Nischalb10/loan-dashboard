@@ -5,6 +5,10 @@ A smart, personalized loan discovery platform built with **Next.js 14**, **Supab
 
 ---
 
+<a href="https://youtu.be/aI2vEA6oNKc" target="_blank">
+ <img src="https://img.youtube.com/vi/aI2vEA6oNKc/hqdefault.jpg" alt="Watch the video" width="480" height="270" border="10" />
+</a>
+
 ## 🏗️ Architecture
 
 The application follows a modern serverless architecture utilizing Next.js App Router for the frontend and API layer, Supabase for data persistence, and Groq (Llama 3) for the AI intelligence.
